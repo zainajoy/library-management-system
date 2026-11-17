@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+api/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated build files
+api/dist/
+api/tsconfig.build.tsbuildinfo
+
+# Postman local workspace files
+.postman/
+postman/
