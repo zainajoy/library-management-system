@@ -1,49 +1,33 @@
-
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Patch,
-  Param,
-  Delete,
-  ParseIntPipe,
-} from '@nestjs/common';
-
+import { Test, TestingModule } from '@nestjs/testing';
+import { GenresController } from './genres.controller';
 import { GenresService } from './genres.service';
-import { CreateGenreDto } from './dto/create-genre.dto';
-import { UpdateGenreDto } from './dto/update-genre.dto';
 
-@Controller('genres')
-export class GenresController {
-  constructor(private readonly genresService: GenresService) {}
+describe('GenresController', () => {
+  let controller: GenresController;
 
-  @Post()
-  create(@Body() dto: CreateGenreDto) {
-    return this.genresService.create(dto);
-  }
+  const mockGenresService = {
+    create: jest.fn(),
+    findAll: jest.fn(),
+    findOne: jest.fn(),
+    update: jest.fn(),
+    remove: jest.fn(),
+  };
 
-  @Get()
-  findAll() {
-    return this.genresService.findAll();
-  }
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [GenresController],
+      providers: [
+        {
+          provide: GenresService,
+          useValue: mockGenresService,
+        },
+      ],
+    }).compile();
 
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.genresService.findOne(id);
-  }
+    controller = module.get<GenresController>(GenresController);
+  });
 
-  @Patch(':id')
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdateGenreDto,
-  ) {
-    return this.genresService.update(id, dto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.genresService.remove(id);
-  }
-}
-
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+});
